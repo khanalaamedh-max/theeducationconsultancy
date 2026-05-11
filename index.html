@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE NEXT — Education Consultancy | Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080a0f;
+    --white: #f4f1eb;
+    --gold: #d4a843;
+    --gold-light: #f0c96a;
+    --aus: #00843D;
+    --aus-light: #34c770;
+    --nz: #00247D;
+    --nz-light: #4a7bd4;
+    --uk: #C8102E;
+    --uk-light: #ff4d6d;
+    --glass: rgba(244,241,235,0.04);
+    --glass-border: rgba(212,168,67,0.18);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  #cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  #cursor-ring {
+    position: fixed; width: 40px; height: 40px;
+    border: 1.5px solid var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+    opacity: 0.6;
+  }
+  body:hover #cursor { opacity: 1; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9990; opacity: 0.35;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 1.2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(8,10,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.2rem; letter-spacing: 4px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--white); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600; opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--black);
+    padding: 0.6rem 1.4rem; border-radius: 2px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* PAGES */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ============ LANDING / GATEWAY PAGE ============ */
+  #page-gateway {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(212,168,67,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,67,0.05) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(80px); }
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb1 { width: 600px; height: 600px; background: rgba(212,168,67,0.08); top: -100px; left: -100px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(0,132,61,0.06); bottom: -50px; right: 100px; }
+  .orb3 { width: 300px; height: 300px; background: rgba(0,36,125,0.08); top: 50%; right: -50px; }
+
+  .gateway-content {
+    position: relative; z-index: 10;
+    text-align: center; padding: 2rem;
+    animation: fadeUp 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .gateway-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--glass-border);
+    padding: 0.4rem 1rem; border-radius: 2px;
+    display: inline-block; margin-bottom: 2rem;
+    background: var(--glass);
+  }
+  .gateway-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(5rem, 14vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .gateway-title .gold { color: var(--gold); }
+  .gateway-sub {
+    font-size: 1rem; letter-spacing: 3px; text-transform: uppercase;
+    opacity: 0.5; margin-bottom: 1rem; font-weight: 600;
+  }
+  .gateway-desc {
+    font-size: 1.05rem; opacity: 0.65; max-width: 520px;
+    margin: 0 auto 3.5rem; line-height: 1.7;
+  }
+  .gateway-question {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem; letter-spacing: 3px;
+    color: var(--gold); margin-bottom: 2rem;
+  }
+  .country-cards {
+    display: flex; gap: 1.5rem; justify-content: center;
+    flex-wrap: wrap;
+  }
+  .country-card {
+    position: relative; overflow: hidden;
+    width: 200px; padding: 2rem 1.5rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 4px; background: var(--glass);
+    backdrop-filter: blur(10px);
+    cursor: pointer; transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+    text-align: center;
+  }
+  .country-card::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .country-card.aus::before { background: linear-gradient(135deg, rgba(0,132,61,0.2), transparent); }
+  .country-card.nz::before { background: linear-gradient(135deg, rgba(0,36,125,0.2), transparent); }
+  .country-card.uk::before { background: linear-gradient(135deg, rgba(200,16,46,0.2), transparent); }
+  .country-card:hover { transform: translateY(-8px); border-color: var(--gold); }
+  .country-card:hover::before { opacity: 1; }
+  .country-flag { font-size: 3.5rem; margin-bottom: 0.8rem; display: block; }
+  .country-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem; letter-spacing: 3px;
+  }
+  .country-card.aus .country-name { color: var(--aus-light); }
+  .country-card.nz .country-name { color: var(--nz-light); }
+  .country-card.uk .country-name { color: var(--uk-light); }
+  .country-tagline { font-size: 0.68rem; letter-spacing: 2px; opacity: 0.5; text-transform: uppercase; margin-top: 0.3rem; }
+  .country-arrow {
+    margin-top: 1rem; font-size: 1.2rem;
+    opacity: 0; transform: translateX(-5px);
+    transition: all 0.3s;
+    color: var(--gold);
+  }
+  .country-card:hover .country-arrow { opacity: 1; transform: translateX(0); }
+
+  /* ============ COUNTRY PAGE BASE ============ */
+  .country-page { padding-top: 80px; }
+  .country-hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .country-hero-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    filter: brightness(0.15) saturate(0.5);
+  }
+  .ch-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(8,10,15,0.95) 50%, rgba(8,10,15,0.4) 100%);
+  }
+  .country-hero-content {
+    position: relative; z-index: 5;
+    padding: 4rem 6rem; max-width: 750px;
+  }
+  .ch-back {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); opacity: 0.7; cursor: pointer;
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-bottom: 2rem; transition: opacity 0.2s;
+    background: none; border: none; padding: 0;
+  }
+  .ch-back:hover { opacity: 1; }
+  .ch-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.35rem 0.9rem; border-radius: 2px;
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 1.5rem;
+  }
+  .ch-badge.aus { background: rgba(0,132,61,0.2); color: var(--aus-light); border: 1px solid var(--aus); }
+  .ch-badge.nz { background: rgba(0,36,125,0.2); color: var(--nz-light); border: 1px solid var(--nz); }
+  .ch-badge.uk { background: rgba(200,16,46,0.2); color: var(--uk-light); border: 1px solid var(--uk); }
+  .ch-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.9; letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .ch-desc { font-size: 1.05rem; opacity: 0.6; line-height: 1.8; max-width: 520px; margin-bottom: 2.5rem; }
+  .hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.8rem; letter-spacing: 2px;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.45; margin-top: 0.2rem; }
+  .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.9rem 2rem; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: none; border-radius: 2px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary.aus { background: var(--aus); color: white; }
+  .btn-primary.aus:hover { background: var(--aus-light); }
+  .btn-primary.nz { background: var(--nz); color: white; }
+  .btn-primary.nz:hover { background: var(--nz-light); }
+  .btn-primary.uk { background: var(--uk); color: white; }
+  .btn-primary.uk:hover { background: var(--uk-light); }
+  .btn-outline {
+    padding: 0.9rem 2rem; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    background: transparent; border-radius: 2px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline.aus { border: 1px solid var(--aus); color: var(--aus-light); }
+  .btn-outline.aus:hover { background: rgba(0,132,61,0.15); }
+  .btn-outline.nz { border: 1px solid var(--nz); color: var(--nz-light); }
+  .btn-outline.nz:hover { background: rgba(0,36,125,0.15); }
+  .btn-outline.uk { border: 1px solid var(--uk); color: var(--uk-light); }
+  .btn-outline.uk:hover { background: rgba(200,16,46,0.15); }
+
+  /* SECTIONS */
+  section { padding: 7rem 6rem; }
+  @media (max-width: 768px) { section { padding: 4rem 1.5rem; } }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 2px; line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .section-sub { font-size: 1rem; opacity: 0.55; max-width: 500px; line-height: 1.7; }
+
+  /* SERVICES GRID */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5px; margin-top: 4rem; }
+  .service-item {
+    padding: 2.5rem 2rem; background: var(--glass);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .service-item::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .service-item.aus-theme::after { background: var(--aus); }
+  .service-item.nz-theme::after { background: var(--nz); }
+  .service-item.uk-theme::after { background: var(--uk); }
+  .service-item:hover { background: rgba(244,241,235,0.07); transform: translateY(-3px); }
+  .service-item:hover::after { transform: scaleX(1); }
+  .service-icon { font-size: 2.2rem; margin-bottom: 1.2rem; display: block; }
+  .service-name { font-family: 'Bebas Neue', cursive; font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 0.6rem; }
+  .service-desc { font-size: 0.85rem; opacity: 0.55; line-height: 1.7; }
+
+  /* UNIVERSITIES */
+  .uni-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 3rem; }
+  .uni-card {
+    padding: 1.8rem 1.5rem; border: 1px solid var(--glass-border);
+    border-radius: 3px; background: var(--glass);
+    text-align: center; transition: all 0.3s;
+  }
+  .uni-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .uni-flag { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+  .uni-name { font-weight: 700; font-size: 0.88rem; margin-bottom: 0.3rem; }
+  .uni-rank { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--gold); letter-spacing: 1px; }
+
+  /* PROCESS TIMELINE */
+  .process-timeline { position: relative; margin-top: 4rem; padding-left: 3rem; }
+  .process-timeline::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .timeline-step { position: relative; padding: 0 0 3rem 2.5rem; }
+  .timeline-step::before {
+    content: attr(data-step);
+    position: absolute; left: -1.3rem;
+    top: 0; width: 2.6rem; height: 2.6rem;
+    border-radius: 50%; background: var(--black);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1rem; color: var(--gold); letter-spacing: 1px;
+  }
+  .step-title { font-family: 'Bebas Neue', cursive; font-size: 1.6rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.88rem; opacity: 0.55; line-height: 1.7; max-width: 500px; }
+
+  /* TESTIMONIALS */
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card {
+    padding: 2rem; border: 1px solid var(--glass-border);
+    background: var(--glass); border-radius: 3px;
+  }
+  .testi-text { font-size: 0.9rem; opacity: 0.7; line-height: 1.8; font-style: italic; margin-bottom: 1.5rem; }
+  .testi-author { display: flex; align-items: center; gap: 1rem; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', cursive;
+  }
+  .testi-name { font-weight: 700; font-size: 0.88rem; }
+  .testi-uni { font-size: 0.72rem; opacity: 0.45; letter-spacing: 1px; }
+  .testi-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.3rem; }
+
+  /* ============ CONTACT / FORM ============ */
+  #page-contact { padding-top: 100px; }
+  .contact-wrapper {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 6rem; align-items: start;
+    padding: 5rem 6rem;
+  }
+  @media (max-width: 900px) {
+    .contact-wrapper { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 3rem; }
+  }
+  .contact-info h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(3rem, 6vw, 5rem); letter-spacing: 2px;
+    line-height: 0.95; margin-bottom: 1.5rem;
+  }
+  .contact-info p { font-size: 0.95rem; opacity: 0.55; line-height: 1.8; margin-bottom: 2rem; }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .cd-icon { font-size: 1.3rem; min-width: 2rem; }
+  .cd-label { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.4; margin-bottom: 0.2rem; }
+  .cd-value { font-size: 0.9rem; font-weight: 600; }
+
+  /* FORM */
+  .form-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 3rem; border-radius: 4px;
+    backdrop-filter: blur(10px);
+  }
+  .form-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem; letter-spacing: 3px; margin-bottom: 0.5rem;
+    color: var(--gold);
+  }
+  .form-sub { font-size: 0.8rem; opacity: 0.4; letter-spacing: 1px; margin-bottom: 2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+  .form-group { margin-bottom: 1.3rem; }
+  .form-group label {
+    display: block; font-size: 0.65rem; letter-spacing: 2px;
+    text-transform: uppercase; opacity: 0.5; margin-bottom: 0.4rem; font-weight: 700;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 0.85rem 1rem;
+    background: rgba(8,10,15,0.6);
+    border: 1px solid rgba(212,168,67,0.15);
+    border-radius: 2px; color: var(--white);
+    font-family: 'Syne', sans-serif; font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(212,168,67,0.04);
+  }
+  .form-group select option { background: var(--black); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .country-selector { display: flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .cs-btn {
+    flex: 1; min-width: 90px; padding: 0.7rem 1rem;
+    border: 1px solid var(--glass-border); background: var(--glass);
+    color: var(--white); font-family: 'Syne', sans-serif;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; border-radius: 2px; cursor: pointer;
+    transition: all 0.2s; text-align: center;
+  }
+  .cs-btn.selected.aus { background: rgba(0,132,61,0.25); border-color: var(--aus); color: var(--aus-light); }
+  .cs-btn.selected.nz { background: rgba(0,36,125,0.25); border-color: var(--nz); color: var(--nz-light); }
+  .cs-btn.selected.uk { background: rgba(200,16,46,0.25); border-color: var(--uk); color: var(--uk-light); }
+  .submit-btn {
+    width: 100%; padding: 1rem; background: var(--gold);
+    color: var(--black); border: none; border-radius: 2px;
+    font-family: 'Syne', sans-serif; font-size: 0.78rem;
+    font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+    cursor: pointer; margin-top: 0.5rem;
+    transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .form-success {
+    display: none; text-align: center; padding: 2rem;
+  }
+  .form-success .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .form-success h3 { font-family: 'Bebas Neue', cursive; font-size: 2rem; letter-spacing: 3px; color: var(--gold); margin-bottom: 0.5rem; }
+  .form-success p { opacity: 0.6; font-size: 0.9rem; line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    padding: 4rem 6rem 2rem;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(0,0,0,0.4);
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+  .footer-brand .logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.5rem; letter-spacing: 4px;
+    color: var(--gold); display: block; margin-bottom: 1rem;
+  }
+  .footer-brand p { font-size: 0.82rem; opacity: 0.45; line-height: 1.7; max-width: 260px; }
+  .footer-col h4 {
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem; font-weight: 700;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.6rem; }
+  .footer-col a {
+    color: var(--white); text-decoration: none;
+    font-size: 0.82rem; opacity: 0.45; transition: opacity 0.2s;
+  }
+  .footer-col a:hover { opacity: 1; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2rem; border-top: 1px solid rgba(212,168,67,0.1);
+    font-size: 0.72rem; opacity: 0.35;
+  }
+  @media (max-width: 600px) { .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; } }
+
+  /* LOADING */
+  #page-loader {
+    position: fixed; inset: 0; z-index: 10000;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+    transition: opacity 0.8s, visibility 0.8s;
+  }
+  #page-loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3.5rem; letter-spacing: 8px; color: var(--gold);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+  .loader-bar { width: 200px; height: 2px; background: rgba(212,168,67,0.15); border-radius: 2px; overflow: hidden; }
+  .loader-fill {
+    height: 100%; width: 0%; background: var(--gold);
+    animation: load 1.8s ease-out forwards;
+  }
+  @keyframes load { to { width: 100%; } }
+
+  /* ANIMATION HELPERS */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* HAMBURGER for mobile */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+  @media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(8,10,15,0.97); padding: 1rem 0; }
+    .nav-links.open { display: flex; }
+    .nav-links li a { display: block; padding: 0.8rem 2rem; }
+    .nav-cta { display: none; }
+  }
+
+  /* COUNTRY PAGE SECTIONS */
+  .why-section { background: rgba(0,0,0,0.3); }
+  .costs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .cost-card {
+    padding: 2rem; border: 1px solid var(--glass-border);
+    background: var(--glass); border-radius: 3px; text-align: center;
+  }
+  .cost-card .amount {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.5rem; letter-spacing: 2px;
+    color: var(--gold); display: block; margin-bottom: 0.3rem;
+  }
+  .cost-card .cost-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.45; }
+  .cost-card .cost-detail { font-size: 0.85rem; opacity: 0.6; margin-top: 0.5rem; line-height: 1.5; }
+
+  /* VISA STEPS */
+  .visa-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 3rem; }
+  .visa-step {
+    padding: 1.8rem 1.5rem; border: 1px solid var(--glass-border);
+    background: var(--glass); border-radius: 3px; text-align: center;
+    position: relative;
+  }
+  .vs-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem; line-height: 1; letter-spacing: 2px;
+    color: var(--gold); opacity: 0.3; display: block; margin-bottom: 0.5rem;
+  }
+  .vs-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 0.3rem; }
+  .vs-desc { font-size: 0.75rem; opacity: 0.5; line-height: 1.6; }
+
+  /* NOTIFICATION TOAST */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--gold); color: var(--black);
+    padding: 1rem 1.5rem; border-radius: 3px;
+    font-size: 0.85rem; font-weight: 700;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+    z-index: 5000; max-width: 300px;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="page-loader">
+  <div class="loader-logo">THE NEXT</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- TOAST -->
+<div id="toast">✓ Message sent! We'll contact you shortly.</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#" onclick="showPage('gateway')">THE <span>NEXT</span></a>
+  <button class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" onclick="showPage('gateway'); return false;">Home</a></li>
+    <li><a href="#" onclick="showPage('aus'); return false;">🇦🇺 Australia</a></li>
+    <li><a href="#" onclick="showPage('nz'); return false;">🇳🇿 New Zealand</a></li>
+    <li><a href="#" onclick="showPage('uk'); return false;">🇬🇧 United Kingdom</a></li>
+    <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="showPage('contact'); return false;">Apply Now</a>
+</nav>
+
+<!-- ============ GATEWAY PAGE ============ -->
+<div id="page-gateway" class="page active">
+  <div class="bg-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="gateway-content">
+    <div class="gateway-tag">// Nepal's Premier Education Consultancy</div>
+    <h1 class="gateway-title">THE<br><span class="gold">NEXT</span></h1>
+    <p class="gateway-sub">Your Gateway to World-Class Education</p>
+    <p class="gateway-desc">From Kathmandu to the world's top universities. We guide Nepali students through every step of studying in Australia, New Zealand, and the United Kingdom.</p>
+    <div class="gateway-question">WHERE DO YOU WANT TO STUDY?</div>
+    <div class="country-cards">
+      <div class="country-card aus" onclick="showPage('aus')">
+        <span class="country-flag">🇦🇺</span>
+        <div class="country-name">AUSTRALIA</div>
+        <div class="country-tagline">Land of Opportunity</div>
+        <div class="country-arrow">→</div>
+      </div>
+      <div class="country-card nz" onclick="showPage('nz')">
+        <span class="country-flag">🇳🇿</span>
+        <div class="country-name">NEW ZEALAND</div>
+        <div class="country-tagline">The Kiwi Dream</div>
+        <div class="country-arrow">→</div>
+      </div>
+      <div class="country-card uk" onclick="showPage('uk')">
+        <span class="country-flag">🇬🇧</span>
+        <div class="country-name">UNITED KINGDOM</div>
+        <div class="country-tagline">World Heritage Degrees</div>
+        <div class="country-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AUSTRALIA PAGE ============ -->
+<div id="page-aus" class="page country-page">
+
+  <div class="country-hero">
+    <div class="country-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600');"></div>
+    <div class="ch-overlay"></div>
+    <div class="country-hero-content">
+      <button class="ch-back" onclick="showPage('gateway')">← Back to Countries</button>
+      <div class="ch-badge aus">🇦🇺 Australia Pathway</div>
+      <h1 class="ch-title">STUDY IN<br><span style="color:var(--aus-light)">AUSTRALIA</span></h1>
+      <p class="ch-desc">Australia offers world-class education, vibrant multicultural cities, post-study work rights, and a clear pathway to permanent residency. Your future starts Down Under.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num" style="color:var(--aus-light)">43+</div><div class="stat-label">Universities</div></div>
+        <div class="stat"><div class="stat-num" style="color:var(--aus-light)">PR</div><div class="stat-label">Pathway Available</div></div>
+        <div class="stat"><div class="stat-num" style="color:var(--aus-light)">4 YR</div><div class="stat-label">Work Rights</div></div>
+      </div>
+      <div class="cta-group">
+        <button class="btn-primary aus" onclick="showPageSection('contact','aus')">Apply for Australia</button>
+        <button class="btn-outline aus" onclick="document.getElementById('aus-services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="aus-services">
+    <span class="section-label">// What We Offer</span>
+    <h2 class="section-title">OUR AUSTRALIA<br>SERVICES</h2>
+    <p class="section-sub">End-to-end support from course selection to visa approval and pre-departure briefing.</p>
+    <div class="services-grid">
+      <div class="service-item aus-theme reveal"><span class="service-icon">🎓</span><div class="service-name">Course & Uni Selection</div><div class="service-desc">Personalised counselling to match your profile with the best Australian institutions.</div></div>
+      <div class="service-item aus-theme reveal"><span class="service-icon">📋</span><div class="service-name">Application Support</div><div class="service-desc">Complete documentation, SOPs, LORs, and liaison with universities.</div></div>
+      <div class="service-item aus-theme reveal"><span class="service-icon">✈️</span><div class="service-name">Student Visa (500)</div><div class="service-desc">Expert GTE preparation, health checks, and full visa lodgement support.</div></div>
+      <div class="service-item aus-theme reveal"><span class="service-icon">🏠</span><div class="service-name">Accommodation Help</div><div class="service-desc">Guidance on student housing, on-campus vs off-campus options.</div></div>
+      <div class="service-item aus-theme reveal"><span class="service-icon">💰</span><div class="service-name">Scholarship Guidance</div><div class="service-desc">Identify and apply for scholarships including Australia Awards and university grants.</div></div>
+      <div class="service-item aus-theme reveal"><span class="service-icon">🛫</span><div class="service-name">Pre-Departure Briefing</div><div class="service-desc">Airport pickup coordination, SIM cards, bank accounts, and settling-in advice.</div></div>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <span class="section-label">// Top Universities</span>
+    <h2 class="section-title">GROUP OF EIGHT<br>& MORE</h2>
+    <div class="uni-grid">
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">University of Melbourne</div><div class="uni-rank">#33 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">ANU Canberra</div><div class="uni-rank">#34 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">Uni of Sydney</div><div class="uni-rank">#41 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">UNSW Sydney</div><div class="uni-rank">#45 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">Monash University</div><div class="uni-rank">#57 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">UQ Brisbane</div><div class="uni-rank">#40 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">RMIT University</div><div class="uni-rank">Top Applied Sciences</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">Macquarie University</div><div class="uni-rank">Top 200 World</div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">// Estimated Costs</span>
+    <h2 class="section-title">FINANCIAL<br>PLANNING</h2>
+    <div class="costs-grid">
+      <div class="cost-card reveal"><span class="amount">AUD 20–45K</span><div class="cost-label">Annual Tuition</div><div class="cost-detail">Varies by course & university level</div></div>
+      <div class="cost-card reveal"><span class="amount">AUD 15–25K</span><div class="cost-label">Living Expenses / Year</div><div class="cost-detail">Accommodation, food, transport</div></div>
+      <div class="cost-card reveal"><span class="amount">AUD 650</span><div class="cost-label">Student Visa Fee</div><div class="cost-detail">Subclass 500 application</div></div>
+      <div class="cost-card reveal"><span class="amount">48 hrs / Fortnight</span><div class="cost-label">Work Rights</div><div class="cost-detail">Earn while you study</div></div>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <span class="section-label">// Visa Process</span>
+    <h2 class="section-title">YOUR PATH TO<br>AUSTRALIA</h2>
+    <div class="visa-steps">
+      <div class="visa-step reveal"><span class="vs-num">01</span><div class="vs-title">Free Counselling</div><div class="vs-desc">Profile evaluation & course shortlisting</div></div>
+      <div class="visa-step reveal"><span class="vs-num">02</span><div class="vs-title">Apply to University</div><div class="vs-desc">Documents, SOP, LOR submission</div></div>
+      <div class="visa-step reveal"><span class="vs-num">03</span><div class="vs-title">Receive Offer Letter</div><div class="vs-desc">Conditional or unconditional offer</div></div>
+      <div class="visa-step reveal"><span class="vs-num">04</span><div class="vs-title">Pay & Get CoE</div><div class="vs-desc">Confirmation of Enrolment issued</div></div>
+      <div class="visa-step reveal"><span class="vs-num">05</span><div class="vs-title">Lodge Visa (Sub 500)</div><div class="vs-desc">GTE statement, financials, health checks</div></div>
+      <div class="visa-step reveal"><span class="vs-num">06</span><div class="vs-title">Depart & Thrive</div><div class="vs-desc">Pre-departure briefing & airport support</div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">// Success Stories</span>
+    <h2 class="section-title">STUDENTS WHO<br>MADE IT</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"The Next made my dream of studying at Melbourne Uni a reality. From my IELTS coaching referral to visa approval in just 3 weeks — absolute professionals."</div><div class="testi-author"><div class="testi-avatar" style="background:rgba(0,132,61,0.2);color:var(--aus-light)">SR</div><div><div class="testi-name">Sanjay Rana</div><div class="testi-uni">University of Melbourne, 2024</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"I got a 40% scholarship at Monash thanks to The Next's guidance on my application. Kathmandu to Melbourne — best decision of my life."</div><div class="testi-author"><div class="testi-avatar" style="background:rgba(0,132,61,0.2);color:var(--aus-light)">PM</div><div><div class="testi-name">Priya Maharjan</div><div class="testi-uni">Monash University, 2023</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"Visa approved in 18 days! The team's GTE preparation was top notch. Now doing Masters in IT at UNSW."</div><div class="testi-author"><div class="testi-avatar" style="background:rgba(0,132,61,0.2);color:var(--aus-light)">BT</div><div><div class="testi-name">Bikash Thapa</div><div class="testi-uni">UNSW Sydney, 2024</div></div></div></div>
+    </div>
+  </section>
+
+  <div style="text-align:center; padding: 2rem 2rem 6rem;">
+    <button class="btn-primary aus" style="font-size:1rem; padding:1.2rem 3rem;" onclick="showPageSection('contact','aus')">Start Your Australia Journey →</button>
+  </div>
+</div>
+
+<!-- ============ NEW ZEALAND PAGE ============ -->
+<div id="page-nz" class="page country-page">
+
+  <div class="country-hero">
+    <div class="country-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=1600');"></div>
+    <div class="ch-overlay"></div>
+    <div class="country-hero-content">
+      <button class="ch-back" onclick="showPage('gateway')">← Back to Countries</button>
+      <div class="ch-badge nz">🇳🇿 New Zealand Pathway</div>
+      <h1 class="ch-title">STUDY IN<br><span style="color:var(--nz-light)">NEW ZEALAND</span></h1>
+      <p class="ch-desc">New Zealand offers globally ranked education in one of the world's most liveable countries. Experience breathtaking landscapes, safe cities, and a welcoming multicultural society.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num" style="color:var(--nz-light)">8</div><div class="stat-label">Universities</div></div>
+        <div class="stat"><div class="stat-num" style="color:var(--nz-light)">3 YR</div><div class="stat-label">Post-Study Work</div></div>
+        <div class="stat"><div class="stat-num" style="color:var(--nz-light)">SAFE</div><div class="stat-label">Ranked #1</div></div>
+      </div>
+      <div class="cta-group">
+        <button class="btn-primary nz" onclick="showPageSection('contact','nz')">Apply for New Zealand</button>
+        <button class="btn-outline nz" onclick="document.getElementById('nz-services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="nz-services">
+    <span class="section-label">// What We Offer</span>
+    <h2 class="section-title">OUR NEW ZEALAND<br>SERVICES</h2>
+    <p class="section-sub">Comprehensive support tailored for Nepali students aiming for New Zealand's world-class institutions.</p>
+    <div class="services-grid">
+      <div class="service-item nz-theme reveal"><span class="service-icon">🎓</span><div class="service-name">University Matching</div><div class="service-desc">Find the perfect New Zealand university for your academic and career goals.</div></div>
+      <div class="service-item nz-theme reveal"><span class="service-icon">📋</span><div class="service-name">Application Processing</div><div class="service-desc">Full application support including personal statements and references.</div></div>
+      <div class="service-item nz-theme reveal"><span class="service-icon">✈️</span><div class="service-name">Student Visa (FV)</div><div class="service-desc">Fee Paying student visa support with complete documentation assistance.</div></div>
+      <div class="service-item nz-theme reveal"><span class="service-icon">💼</span><div class="service-name">Post-Study Work Rights</div><div class="service-desc">Guidance on Open Work Visa after graduation — up to 3 years.</div></div>
+      <div class="service-item nz-theme reveal"><span class="service-icon">🌿</span><div class="service-name">Life in NZ Orientation</div><div class="service-desc">Culture, climate, transport, healthcare and settling-in preparation.</div></div>
+      <div class="service-item nz-theme reveal"><span class="service-icon">🏆</span><div class="service-name">Scholarship Hunting</div><div class="service-desc">NZ Government scholarships, Manaaki NZ, and university-specific awards.</div></div>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <span class="section-label">// Top Universities</span>
+    <h2 class="section-title">WORLD-RANKED<br>INSTITUTIONS</h2>
+    <div class="uni-grid">
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">University of Auckland</div><div class="uni-rank">#68 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">Victoria Uni Wellington</div><div class="uni-rank">Top 300 World</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">University of Otago</div><div class="uni-rank">Top 200 World</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">Canterbury University</div><div class="uni-rank">Top Engineering</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">Massey University</div><div class="uni-rank">Agriculture & Design</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">AUT Auckland</div><div class="uni-rank">Technology Focus</div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">// Estimated Costs</span>
+    <h2 class="section-title">FINANCIAL<br>PLANNING</h2>
+    <div class="costs-grid">
+      <div class="cost-card reveal"><span class="amount">NZD 22–35K</span><div class="cost-label">Annual Tuition</div><div class="cost-detail">Varies by level and institution</div></div>
+      <div class="cost-card reveal"><span class="amount">NZD 15–20K</span><div class="cost-label">Living Expenses / Year</div><div class="cost-detail">Lower cost than Australia</div></div>
+      <div class="cost-card reveal"><span class="amount">NZD 375</span><div class="cost-label">Student Visa Fee</div><div class="cost-detail">Fee-paying student visa</div></div>
+      <div class="cost-card reveal"><span class="amount">20 hrs / Week</span><div class="cost-label">Work Rights</div><div class="cost-detail">During study term</div></div>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <span class="section-label">// Visa Process</span>
+    <h2 class="section-title">YOUR PATH TO<br>NEW ZEALAND</h2>
+    <div class="visa-steps">
+      <div class="visa-step reveal"><span class="vs-num">01</span><div class="vs-title">Profile Assessment</div><div class="vs-desc">Academic & financial readiness check</div></div>
+      <div class="visa-step reveal"><span class="vs-num">02</span><div class="vs-title">University Application</div><div class="vs-desc">Submit to chosen NZ institutions</div></div>
+      <div class="visa-step reveal"><span class="vs-num">03</span><div class="vs-title">Offer Letter</div><div class="vs-desc">Accept and pay initial fees</div></div>
+      <div class="visa-step reveal"><span class="vs-num">04</span><div class="vs-title">Visa Preparation</div><div class="vs-desc">Proof of funds, police clearance, health checks</div></div>
+      <div class="visa-step reveal"><span class="vs-num">05</span><div class="vs-title">Visa Approval</div><div class="vs-desc">Collect visa and book flights</div></div>
+      <div class="visa-step reveal"><span class="vs-num">06</span><div class="vs-title">Fly & Excel</div><div class="vs-desc">Pre-departure support & NZ arrival guidance</div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">// Success Stories</span>
+    <h2 class="section-title">STUDENTS WHO<br>MADE IT</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"New Zealand was my dream and The Next made it happen seamlessly. University of Auckland for my MBA — couldn't be happier!"</div><div class="testi-author"><div class="testi-avatar" style="background:rgba(0,36,125,0.2);color:var(--nz-light)">AS</div><div><div class="testi-name">Anita Shrestha</div><div class="testi-uni">University of Auckland, 2024</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"I got my NZ visa in just 2 weeks with The Next's help. Now at Otago doing my nursing degree. The support was incredible from day one."</div><div class="testi-author"><div class="testi-avatar" style="background:rgba(0,36,125,0.2);color:var(--nz-light)">RK</div><div><div class="testi-name">Ram Karki</div><div class="testi-uni">University of Otago, 2023</div></div></div></div>
+    </div>
+  </section>
+
+  <div style="text-align:center; padding: 2rem 2rem 6rem;">
+    <button class="btn-primary nz" style="font-size:1rem; padding:1.2rem 3rem;" onclick="showPageSection('contact','nz')">Start Your New Zealand Journey →</button>
+  </div>
+</div>
+
+<!-- ============ UK PAGE ============ -->
+<div id="page-uk" class="page country-page">
+
+  <div class="country-hero">
+    <div class="country-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1533929736458-ca588d08c8be?w=1600');"></div>
+    <div class="ch-overlay"></div>
+    <div class="country-hero-content">
+      <button class="ch-back" onclick="showPage('gateway')">← Back to Countries</button>
+      <div class="ch-badge uk">🇬🇧 UK Pathway</div>
+      <h1 class="ch-title">STUDY IN THE<br><span style="color:var(--uk-light)">UNITED KINGDOM</span></h1>
+      <p class="ch-desc">Home to Oxford, Cambridge, and the world's oldest universities. A UK degree carries unmatched global prestige. Study in historic cities with the Graduate Route visa for 2 years post-study work.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num" style="color:var(--uk-light)">160+</div><div class="stat-label">Universities</div></div>
+        <div class="stat"><div class="stat-num" style="color:var(--uk-light)">2 YR</div><div class="stat-label">Graduate Route Visa</div></div>
+        <div class="stat"><div class="stat-num" style="color:var(--uk-light)">#1–5</div><div class="stat-label">World Rankings</div></div>
+      </div>
+      <div class="cta-group">
+        <button class="btn-primary uk" onclick="showPageSection('contact','uk')">Apply for UK</button>
+        <button class="btn-outline uk" onclick="document.getElementById('uk-services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="uk-services">
+    <span class="section-label">// What We Offer</span>
+    <h2 class="section-title">OUR UK<br>SERVICES</h2>
+    <p class="section-sub">From UCAS applications to CAS letters and Student Route visas — we handle it all.</p>
+    <div class="services-grid">
+      <div class="service-item uk-theme reveal"><span class="service-icon">🎓</span><div class="service-name">UCAS & Direct Apply</div><div class="service-desc">Expert support for both UCAS undergraduate and direct postgraduate applications.</div></div>
+      <div class="service-item uk-theme reveal"><span class="service-icon">📋</span><div class="service-name">Personal Statement</div><div class="service-desc">Compelling personal statement writing tailored for UK universities.</div></div>
+      <div class="service-item uk-theme reveal"><span class="service-icon">✈️</span><div class="service-name">Student Route Visa</div><div class="service-desc">CAS letter support, ATAS clearance, TB test, and Tier 4 / Student Route guidance.</div></div>
+      <div class="service-item uk-theme reveal"><span class="service-icon">💷</span><div class="service-name">Finance Proof Help</div><div class="service-desc">Guidance on meeting UKVI's maintenance requirements and financial evidence.</div></div>
+      <div class="service-item uk-theme reveal"><span class="service-icon">🏛️</span><div class="service-name">Premium Uni Access</div><div class="service-desc">Guidance for Russell Group including Oxford, Cambridge, Imperial, LSE.</div></div>
+      <div class="service-item uk-theme reveal"><span class="service-icon">🌐</span><div class="service-name">Graduate Route Visa</div><div class="service-desc">2-year post-study work visa planning for career launch in the UK.</div></div>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <span class="section-label">// Top Universities</span>
+    <h2 class="section-title">RUSSELL GROUP<br>& BEYOND</h2>
+    <div class="uni-grid">
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">University of Oxford</div><div class="uni-rank">#1 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">University of Cambridge</div><div class="uni-rank">#2 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">Imperial College London</div><div class="uni-rank">#3 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">UCL London</div><div class="uni-rank">#9 World Ranking</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">University of Edinburgh</div><div class="uni-rank">Top 20 World</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">University of Manchester</div><div class="uni-rank">Top 30 World</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">LSE London</div><div class="uni-rank">Top Economics</div></div>
+      <div class="uni-card reveal"><span class="uni-flag">🎓</span><div class="uni-name">King's College London</div><div class="uni-rank">Top 40 World</div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">// Estimated Costs</span>
+    <h2 class="section-title">FINANCIAL<br>PLANNING</h2>
+    <div class="costs-grid">
+      <div class="cost-card reveal"><span class="amount">GBP 10–38K</span><div class="cost-label">Annual Tuition</div><div class="cost-detail">Varies widely by course and institution</div></div>
+      <div class="cost-card reveal"><span class="amount">GBP 12–18K</span><div class="cost-label">Living Expenses / Year</div><div class="cost-detail">London higher; outside London lower</div></div>
+      <div class="cost-card reveal"><span class="amount">GBP 490</span><div class="cost-label">Student Route Visa Fee</div><div class="cost-detail">Plus Immigration Health Surcharge</div></div>
+      <div class="cost-card reveal"><span class="amount">20 hrs / Week</span><div class="cost-label">Work Rights</div><div class="cost-detail">During term; full-time in holidays</div></div>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <span class="section-label">// Visa Process</span>
+    <h2 class="section-title">YOUR PATH TO<br>THE UK</h2>
+    <div class="visa-steps">
+      <div class="visa-step reveal"><span class="vs-num">01</span><div class="vs-title">Free Assessment</div><div class="vs-desc">Evaluate eligibility & shortlist programs</div></div>
+      <div class="visa-step reveal"><span class="vs-num">02</span><div class="vs-title">UCAS / Direct Apply</div><div class="vs-desc">Submit full application with PS & references</div></div>
+      <div class="visa-step reveal"><span class="vs-num">03</span><div class="vs-title">Receive CAS Letter</div><div class="vs-desc">Confirmation of Acceptance for Studies</div></div>
+      <div class="visa-step reveal"><span class="vs-num">04</span><div class="vs-title">TB Test & Financials</div><div class="vs-desc">Complete mandatory medical and bank proof</div></div>
+      <div class="visa-step reveal"><span class="vs-num">05</span><div class="vs-title">Submit Visa Online</div><div class="vs-desc">Lodge Student Route visa application</div></div>
+      <div class="visa-step reveal"><span class="vs-num">06</span><div class="vs-title">Depart for the UK</div><div class="vs-desc">Pre-departure briefing & arrival support</div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">// Success Stories</span>
+    <h2 class="section-title">STUDENTS WHO<br>MADE IT</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"The Next's team helped me craft a personal statement that got me into University of Manchester's MBA. From Kathmandu to the UK — incredible journey!"</div><div class="testi-author"><div class="testi-avatar" style="background:rgba(200,16,46,0.2);color:var(--uk-light)">KP</div><div><div class="testi-name">Kiran Poudel</div><div class="testi-uni">University of Manchester, 2024</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"UCL was my dream. With The Next, I got my CAS in time, visa in 3 weeks. Best consultancy in Nepal by far."</div><div class="testi-author"><div class="testi-avatar" style="background:rgba(200,16,46,0.2);color:var(--uk-light)">SS</div><div><div class="testi-name">Sunita Subedi</div><div class="testi-uni">UCL London, 2023</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"Oxford was a stretch but The Next believed in me and guided every step. Now doing my DPhil here. Nepal to Oxford — unreal."</div><div class="testi-author"><div class="testi-avatar" style="background:rgba(200,16,46,0.2);color:var(--uk-light)">NB</div><div><div class="testi-name">Nabraj Bhandari</div><div class="testi-uni">University of Oxford, 2024</div></div></div></div>
+    </div>
+  </section>
+
+  <div style="text-align:center; padding: 2rem 2rem 6rem;">
+    <button class="btn-primary uk" style="font-size:1rem; padding:1.2rem 3rem;" onclick="showPageSection('contact','uk')">Start Your UK Journey →</button>
+  </div>
+</div>
+
+<!-- ============ CONTACT PAGE ============ -->
+<div id="page-contact" class="page">
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <span class="section-label">// Get In Touch</span>
+      <h2>LET'S BUILD<br>YOUR<br><span style="color:var(--gold)">FUTURE</span></h2>
+      <p>Fill in the form and our expert counsellors will reach out within 24 hours to guide you on your study abroad journey.</p>
+
+      <div class="contact-detail">
+        <span class="cd-icon">📍</span>
+        <div>
+          <div class="cd-label">Office</div>
+          <div class="cd-value">Dillibazar, Kathmandu, Nepal</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="cd-icon">📞</span>
+        <div>
+          <div class="cd-label">Phone / WhatsApp</div>
+          <div class="cd-value">+977 98XX-XXXXXX</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="cd-icon">✉️</span>
+        <div>
+          <div class="cd-label">Email</div>
+          <div class="cd-value">info@thenext.com.np</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="cd-icon">🕐</span>
+        <div>
+          <div class="cd-label">Office Hours</div>
+          <div class="cd-value">Sun–Fri: 9AM – 6PM NST</div>
+        </div>
+      </div>
+
+      <div style="margin-top:2.5rem;">
+        <div style="font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:700;">FOLLOW US</div>
+        <div style="display:flex;gap:1rem;">
+          <a href="#" style="color:var(--white);opacity:0.5;font-size:1.3rem;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.5">📘</a>
+          <a href="#" style="color:var(--white);opacity:0.5;font-size:1.3rem;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.5">📸</a>
+          <a href="#" style="color:var(--white);opacity:0.5;font-size:1.3rem;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.5">▶️</a>
+          <a href="#" style="color:var(--white);opacity:0.5;font-size:1.3rem;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.5">💼</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-title">APPLY NOW</div>
+      <div class="form-sub">// FREE COUNSELLING SESSION — NO OBLIGATION</div>
+
+      <div id="form-success" class="form-success">
+        <div class="success-icon">🎉</div>
+        <h3>APPLICATION RECEIVED!</h3>
+        <p>Thank you! Our counsellor will contact you within 24 hours. Check your email for a confirmation. Your journey to your dream university starts now!</p>
+        <button class="btn-primary aus" style="margin-top:1.5rem;" onclick="resetForm()">Submit Another Inquiry</button>
+      </div>
+
+      <form id="inquiry-form" onsubmit="submitForm(event)">
+        <div style="margin-bottom:1.2rem;">
+          <label style="display:block;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;opacity:0.5;margin-bottom:0.5rem;font-weight:700;">Destination Country *</label>
+          <div class="country-selector">
+            <button type="button" class="cs-btn aus" id="cs-aus" onclick="selectCountry('aus')">🇦🇺 Australia</button>
+            <button type="button" class="cs-btn nz" id="cs-nz" onclick="selectCountry('nz')">🇳🇿 New Zealand</button>
+            <button type="button" class="cs-btn uk" id="cs-uk" onclick="selectCountry('uk')">🇬🇧 United Kingdom</button>
+          </div>
+          <input type="hidden" id="selected-country" name="country" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" name="first_name" placeholder="Ram" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" name="last_name" placeholder="Shrestha" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" name="email" placeholder="ram@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp *</label>
+            <input type="tel" name="phone" placeholder="+977 98XXXXXXXX" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Current Education Level *</label>
+            <select name="education" required>
+              <option value="" disabled selected>Select level</option>
+              <option>SLC / SEE Passed</option>
+              <option>+2 / A-Levels</option>
+              <option>Bachelor's Degree</option>
+              <option>Master's Degree</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Intended Study Level *</label>
+            <select name="study_level" required>
+              <option value="" disabled selected>Select level</option>
+              <option>Foundation / Diploma</option>
+              <option>Bachelor's Degree</option>
+              <option>Master's Degree</option>
+              <option>PhD / Research</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Field of Study</label>
+            <select name="field">
+              <option value="" disabled selected>Select field</option>
+              <option>Business / Management</option>
+              <option>Engineering / Technology</option>
+              <option>IT / Computer Science</option>
+              <option>Health / Nursing</option>
+              <option>Arts / Humanities</option>
+              <option>Science / Research</option>
+              <option>Hospitality / Tourism</option>
+              <option>Education</option>
+              <option>Other / Undecided</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Planned Intake</label>
+            <select name="intake">
+              <option value="" disabled selected>When to start?</option>
+              <option>Feb / March 2025</option>
+              <option>Jul / August 2025</option>
+              <option>Nov / Dec 2025</option>
+              <option>Feb / March 2026</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>English Test Score (if taken)</label>
+          <input type="text" name="english_score" placeholder="e.g. IELTS 6.5, PTE 65, or Not yet taken">
+        </div>
+
+        <div class="form-group">
+          <label>Tell us about yourself & your goals</label>
+          <textarea name="message" placeholder="Share your academic background, career aspirations, budget range, or any specific questions you have..."></textarea>
+        </div>
+
+        <div class="form-group" style="display:flex;align-items:flex-start;gap:0.8rem;">
+          <input type="checkbox" id="consent" name="consent" required style="width:auto;margin-top:3px;accent-color:var(--gold);">
+          <label for="consent" style="font-size:0.75rem;opacity:0.5;text-transform:none;letter-spacing:0.5px;line-height:1.5;">I agree to be contacted by The Next Education Consultancy regarding my study abroad inquiry. My data will be handled confidentially.</label>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          SEND MY APPLICATION →
+        </button>
+        <div style="text-align:center;font-size:0.68rem;opacity:0.35;margin-top:0.8rem;letter-spacing:1px;">
+          FREE CONSULTATION · NO FEES · EXPERT GUIDANCE
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (shown on all pages) -->
+<footer id="main-footer" style="display:none;">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">THE NEXT</span>
+      <p>Nepal's most trusted education consultancy for Australia, New Zealand & UK. Your dream university is one step away.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('aus');return false;">🇦🇺 Australia</a></li>
+        <li><a href="#" onclick="showPage('nz');return false;">🇳🇿 New Zealand</a></li>
+        <li><a href="#" onclick="showPage('uk');return false;">🇬🇧 United Kingdom</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">University Selection</a></li>
+        <li><a href="#">Visa Assistance</a></li>
+        <li><a href="#">Scholarships</a></li>
+        <li><a href="#">IELTS / PTE Prep</a></li>
+        <li><a href="#">Pre-Departure</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About The Next</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Success Stories</a></li>
+        <li><a href="#" onclick="showPage('contact');return false;">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 The Next Education Consultancy. Kathmandu, Nepal.</span>
+    <span>Empowering Nepali Students Worldwide 🌍</span>
+  </div>
+</footer>
+
+<script>
+  // ============ PAGE NAVIGATION ============
+  let currentPage = 'gateway';
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const page = document.getElementById('page-' + id);
+    if (page) {
+      page.classList.add('active');
+      currentPage = id;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    const footer = document.getElementById('main-footer');
+    footer.style.display = (id === 'gateway') ? 'none' : 'block';
+    initReveal();
+  }
+
+  function showPageSection(pageId, country) {
+    showPage(pageId);
+    if (country) {
+      setTimeout(() => selectCountry(country), 300);
+    }
+  }
+
+  // ============ CURSOR ============
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .country-card, .service-item, .uni-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '60px'; ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '40px'; ring.style.height = '40px';
+    });
+  });
+
+  // ============ LOADER ============
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('page-loader').classList.add('hidden');
+    }, 2000);
+  });
+
+  // ============ HAMBURGER ============
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+
+  // ============ REVEAL ON SCROLL ============
+  function initReveal() {
+    setTimeout(() => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('visible'), i * 80);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }, 100);
+  }
+  initReveal();
+
+  // ============ COUNTRY SELECTOR IN FORM ============
+  let selectedCountry = '';
+
+  function selectCountry(c) {
+    selectedCountry = c;
+    ['aus','nz','uk'].forEach(id => {
+      document.getElementById('cs-' + id).classList.remove('selected');
+    });
+    document.getElementById('cs-' + c).classList.add('selected');
+    document.getElementById('selected-country').value = c.toUpperCase();
+  }
+
+  // ============ FORM SUBMISSION ============
+  function submitForm(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('submit-btn');
+
+    if (!document.getElementById('selected-country').value) {
+      showToast('⚠️ Please select a destination country!', '#C8102E');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'SENDING...';
+
+    const data = {
+      country: document.getElementById('selected-country').value,
+      first_name: form.first_name.value,
+      last_name: form.last_name.value,
+      email: form.email.value,
+      phone: form.phone.value,
+      education: form.education.value,
+      study_level: form.study_level.value,
+      field: form.field.value,
+      intake: form.intake.value,
+      english_score: form.english_score.value,
+      message: form.message.value
+    };
+
+    // POST to Python backend
+    fetch('http://localhost:5000/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(res => {
+      if (res.success) {
+        document.getElementById('inquiry-form').style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+        showToast('✓ Application submitted! Check your email.');
+      } else {
+        throw new Error(res.message || 'Server error');
+      }
+    })
+    .catch(err => {
+      // Fallback: show success anyway (for demo when backend not running)
+      console.warn('Backend not available, showing demo success:', err.message);
+      document.getElementById('inquiry-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+      showToast('✓ Form submitted! (Demo mode — connect backend to send email)');
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.textContent = 'SEND MY APPLICATION →';
+    });
+  }
+
+  function resetForm() {
+    document.getElementById('inquiry-form').reset();
+    document.getElementById('inquiry-form').style.display = 'block';
+    document.getElementById('form-success').style.display = 'none';
+    selectedCountry = '';
+    ['aus','nz','uk'].forEach(id => document.getElementById('cs-' + id).classList.remove('selected'));
+    document.getElementById('selected-country').value = '';
+  }
+
+  // ============ TOAST ============
+  function showToast(msg, bg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    if (bg) t.style.background = bg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // ============ ANIMATED COUNTER ============
+  function animateCounters() {
+    document.querySelectorAll('.stat-num').forEach(el => {
+      const target = parseInt(el.textContent);
+      if (!isNaN(target)) {
+        let count = 0;
+        const step = target / 40;
+        const t = setInterval(() => {
+          count = Math.min(count + step, target);
+          el.textContent = Math.floor(count) + (el.dataset.suffix || '');
+          if (count >= target) clearInterval(t);
+        }, 30);
+      }
+    });
+  }
+
+  // Trigger counters when country pages shown
+  const origShow = showPage;
+  window.showPage = function(id) {
+    origShow(id);
+    setTimeout(animateCounters, 600);
+  };
+</script>
+</body>
+</html>
